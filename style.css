@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Quicksand', sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #121212;
+}
+
+/* Background */
+section {
+  position: absolute;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  flex-wrap: wrap;
+}
+
+section::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #000, rgb(0, 247, 255), #000);
+  animation: animate 5s linear infinite;
+}
+
+@keyframes animate {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+section span {
+  position: relative;
+  display: block;
+  width: calc(6.25vw - 2px);
+  height: calc(6.25vw - 2px);
+  background: #181818;
+  z-index: 2;
+  transition: 0.3s;
+}
+section span:hover { background: rgb(0, 255, 234); }
+
+/* Jadwal Box */
+.jadwal-box {
+  position: absolute;
+  width: 85%;
+  max-width: 950px;
+  background: rgba(34, 34, 34, 0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  z-index: 1000;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+  color: #fff;
+  animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.jadwal-box h2 {
+  text-align: center;
+  margin-bottom: 10px;
+  font-size: 2em;
+  background: linear-gradient(90deg, #00fff7, #00ffa2, #00fff7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 200% auto;
+  animation: shine 3s linear infinite;
+}
+@keyframes shine {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+.jadwal-box .kampus {
+  text-align: center;
+  font-size: 1.5em;
+  margin-bottom: 20px;
+  color: #ffffff;
+  letter-spacing: 2px;
+}
+
+/* Filter */
+.filter {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.filter label {
+  margin-right: 10px;
+  font-weight: bold;
+  color: #00fbff;
+}
+.filter select {
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+}
+
+/* Scroll Container */
+.table-container {
+  max-height: 400px;
+  overflow-y: auto;
+  border-radius: 8px;
+}
+
+/* Table */
+.jadwal-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+  color: #fff;
+  font-size: 0.9em;
+}
+
+.jadwal-table th,
+.jadwal-table td {
+  border: 1px solid #fff; /* garis putih */
+  padding: 10px;
+}
+
+.jadwal-table th {
+  background: rgba(255, 255, 255, 0.1);
+  color: cyan;
+  text-transform: uppercase;
+}
+
+.jadwal-table tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.jadwal-table tr:hover {
+  background: rgba(0, 255, 255, 0.2);
+}
+
+.jadwal-table .istirahat {
+  background: #ffcc00;
+  color: #000;
+  font-weight: bold;
+}

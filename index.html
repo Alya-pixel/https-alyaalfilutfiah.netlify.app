@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Jadwal Perkuliahan - Ayya</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section>
+    <!-- Background grid -->
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+
+    <!-- Content -->
+    <div class="jadwal-box">
+      <h2>📚 Jadwal Perkuliahan 📚</h2>
+      <h1 class="kampus">Politeknik Negeri Lampung</h1>
+
+      <!-- Filter Hari -->
+      <div class="filter">
+        <label for="hari">Pilih Hari:</label>
+        <select id="hari" onchange="filterHari()">
+          <option value="all">Semua</option>
+          <option value="Senin">Senin</option>
+          <option value="Selasa">Selasa</option>
+          <option value="Rabu">Rabu</option>
+          <option value="Kamis">Kamis</option>
+          <option value="Jumat">Jumat</option>
+        </select>
+      </div>
+
+      <!-- Scrollable Table -->
+      <div class="table-container">
+        <table class="jadwal-table" id="jadwalTable">
+          <thead>
+            <tr>
+              <th>Hari</th>
+              <th>Waktu</th>
+              <th>Mata Kuliah</th>
+              <th>Dosen</th>
+              <th>Ruang</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Senin -->
+            <tr data-hari="Senin">
+              <td rowspan="2">Senin</td>
+              <td>10:00 - 11:40</td>
+              <td>Jaringan & Komunikasi Data</td>
+              <td>Helmi Hindarto, S.Kom., M.Kom</td>
+              <td>Lab Jarkom</td>
+            </tr>
+            <tr data-hari="Senin">
+              <td>13:00 - 15:30</td>
+              <td>Pemrograman SQL (Daring)</td>
+              <td>Syafrizal, S.T., M.T</td>
+              <td>Online</td>
+            </tr>
+            <tr class="istirahat">
+              <td colspan="5">12:00 - 13:00 ISTIRAHAT</td>
+            </tr>
+
+            <!-- Selasa -->
+            <tr data-hari="Selasa">
+              <td rowspan="2">Selasa</td>
+              <td>11:00 - 11:50</td>
+              <td>Pemrograman Berbasis Objek</td>
+              <td>Ginting, S.Kom., M.Kom</td>
+              <td>Lab OOP</td>
+            </tr>
+            <tr data-hari="Selasa">
+              <td>13:00 - 17:00</td>
+              <td>Analisis Sistem Informasi</td>
+              <td>Dedi Kurniawan, S.Kom., M.T</td>
+              <td>Kelas</td>
+            </tr>
+            <tr class="istirahat">
+              <td colspan="5">12:00 - 13:00 ISTIRAHAT</td>
+            </tr>
+
+            <!-- Rabu -->
+            <tr data-hari="Rabu">
+              <td rowspan="2">Rabu</td>
+              <td>10:00 - 14:00</td>
+              <td>Pemrograman Berbasis Objek</td>
+              <td>Ginting, S.Kom., M.Kom</td>
+              <td>Lab OOP</td>
+            </tr>
+            <tr data-hari="Rabu">
+              <td>17:00 - 21:00</td>
+              <td>Analisis Sistem Informasi</td>
+              <td>Dedi Kurniawan, S.Kom., M.T</td>
+              <td>Kelas</td>
+            </tr>
+            <tr class="istirahat">
+              <td colspan="5">12:00 - 13:00 ISTIRAHAT</td>
+            </tr>
+
+            <!-- Kamis -->
+            <tr data-hari="Kamis">
+              <td rowspan="2">Kamis</td>
+              <td>11:30 - 16:10</td>
+              <td>Praktek Bahasa Inggris (S1/S2)</td>
+              <td>Aswindayani, S.S</td>
+              <td>Kelas</td>
+            </tr>
+            <tr data-hari="Kamis">
+              <td>16:20 - 21:00</td>
+              <td>Komunikasi Data</td>
+              <td>Helmi Hindarto, S.Kom., M.Kom</td>
+              <td>Lab Jarkom</td>
+            </tr>
+            <tr class="istirahat">
+              <td colspan="5">12:00 - 13:00 ISTIRAHAT</td>
+            </tr>
+
+            <!-- Jumat -->
+            <tr data-hari="Jumat">
+              <td>07:30 - 11:10</td>
+              <td>Pemrograman Web II</td>
+              <td>Sri Lestari, S.Si., M.Kom</td>
+              <td>Lab Software 2</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
